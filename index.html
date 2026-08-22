@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHYSICS STUDENTS ASSOCIATION LEADERBOARD</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream-bg: #f3efe6;
+      --dark-green: #111e16;
+      --terracotta: #bf4a28;
+      --lime-green: #bbf7d0;
+      --text-dark: #111827;
+      --border-dark: #111e16;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-mono: 'Space Grotesk', monospace, sans-serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--cream-bg); color: var(--text-dark); font-family: var(--font-sans); line-height: 1.5; }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 4rem; border-bottom: 1px solid rgba(17, 30, 22, 0.15);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; }
+    .badge-icon { width: 28px; height: 28px; border: 1.5px solid var(--border-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 1px; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); text-transform: uppercase; }
+    .admin-login-btn { background: transparent; border: 1px solid var(--border-dark); padding: 6px 14px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.8rem; }
+
+    .hero { display: grid; grid-template-columns: 1fr 1fr; padding: 4rem 4rem 2rem 4rem; gap: 2rem; align-items: center; }
+    .academic-badge { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+    .hero-title { font-family: var(--font-serif); font-size: 5rem; line-height: 0.95; color: var(--dark-green); margin-bottom: 2rem; font-weight: 700; }
+    .hero-subtitle { font-size: 1.1rem; color: #4b5563; max-width: 480px; margin-bottom: 2.5rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 12px; background: var(--dark-green); color: white; padding: 14px 28px; text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; border-radius: 4px; }
+
+    .atom-container { background: var(--dark-green); border-radius: 12px; height: 400px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; overflow: hidden; }
+    .formula-tag { position: absolute; font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+    .formula-top { top: 20px; left: 20px; }
+    .formula-bottom { bottom: 20px; right: 20px; }
+    .atom-orbit { position: absolute; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; }
+    .orbit-1 { width: 280px; height: 110px; transform: rotate(-30deg); }
+    .orbit-2 { width: 280px; height: 110px; transform: rotate(30deg); }
+    .orbit-3 { width: 280px; height: 110px; transform: rotate(90deg); }
+    .score-circle { width: 90px; height: 90px; background: #c3f53c; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--dark-green); z-index: 10; font-weight: bold; }
+    .score-num { font-family: var(--font-serif); font-size: 2rem; line-height: 1; }
+    .score-label { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; }
+    .atom-footer { position: absolute; bottom: 15px; left: 20px; font-family: var(--font-mono); font-size: 0.7rem; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 6px; }
+
+    .stats-banner { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; padding: 0 4rem; gap: 1.5rem; margin: 3rem 0; }
+    .stat-card { border-top: 2px solid var(--border-dark); padding-top: 1rem; }
+    .stat-no { font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 0.5rem; }
+    .stat-title { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; font-weight: 600; margin-left: 6px; }
+    .stat-val { font-family: var(--font-serif); font-size: 3.5rem; line-height: 1; margin-top: 0.5rem; }
+    .quote-card { background: var(--terracotta); color: white; padding: 2rem; border-radius: 6px; font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.2; }
+
+    .leaderboard-section { padding: 2rem 4rem 4rem 4rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; }
+    .section-title-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .live-tag { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+    .section-heading { font-family: var(--font-serif); font-size: 3rem; color: var(--dark-green); }
+    .search-input { padding: 8px 16px; border: 1px solid var(--border-dark); background: transparent; border-radius: 4px; font-family: var(--font-sans); width: 220px; }
+
+    .table-container { border: 1px solid var(--border-dark); border-radius: 6px; background: var(--cream-bg); overflow: hidden; box-shadow: 6px 6px 0px var(--dark-green); }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: var(--dark-green); color: white; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; padding: 14px 20px; text-align: left; }
+    td { padding: 16px 20px; border-bottom: 1px solid rgba(17, 30, 22, 0.1); font-family: var(--font-sans); font-size: 0.95rem; }
+    tr:last-child td { border-bottom: none; }
+
+    .admin-panel { background: rgba(17, 30, 22, 0.05); border: 1px dashed var(--dark-green); padding: 1.5rem; border-radius: 6px; margin-bottom: 1.5rem; }
+    .form-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .form-row input { padding: 8px 12px; border: 1px solid var(--border-dark); border-radius: 4px; font-family: var(--font-sans); }
+
+    .point-system-section { background: var(--dark-green); color: white; padding: 4rem; }
+    .ps-tag { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
+    .ps-heading { font-family: var(--font-serif); font-size: 3rem; margin-bottom: 3rem; max-width: 600px; line-height: 1.1; }
+    .ps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
+    .ps-card { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem; }
+    .ps-title { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .ps-desc { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+    .large-quote-banner { background: var(--terracotta); padding: 3rem; border-radius: 8px; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1.2; position: relative; }
+    .quote-author { font-family: var(--font-mono); font-size: 0.8rem; text-align: right; margin-top: 1.5rem; text-transform: uppercase; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; padding: 2rem 4rem; background: var(--dark-green); color: rgba(255,255,255,0.5); font-family: var(--font-mono); font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hidden { display: none !important; }
+    .btn-action { padding: 4px 8px; margin-right: 4px; cursor: pointer; border-radius: 3px; font-size: 0.8rem; }
+    .btn-danger { background: #bf4a28; color: white; border: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand"><div class="badge-icon">PSA</div><span>PHYSICS STUDENTS ASSOCIATION</span></div>
+    <ul class="nav-links">
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#points-system">How Points Work</a></li>
+      <li><button class="admin-login-btn" onclick="toggleAdmin()" id="adminBtn">Admin Login</button></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="academic-badge"><span>⚛</span> ACADEMIC YEAR 2026–27</div>
+      <h1 class="hero-title">Curiosity<br>has<br>a score.</h1>
+      <p class="hero-subtitle">A public record of the questions asked, experiments attempted, and ideas shared by our physics community.</p>
+      <a href="#leaderboard" class="btn-primary">SEE THE STANDINGS &rarr;</a>
+    </div>
+
+    <div class="atom-container">
+      <div class="formula-tag formula-top">E = mc²</div>
+      <div class="formula-tag formula-bottom">Δx · Δp ≥ ℏ/2</div>
+      <div class="atom-orbit orbit-1"></div>
+      <div class="atom-orbit orbit-2"></div>
+      <div class="atom-orbit orbit-3"></div>
+      <div class="score-circle">
+        <span class="score-num" id="topScoreDisplay">0</span>
+        <span class="score-label">Top Score</span>
+      </div>
+      <div class="atom-footer"><span>♺</span> UPDATED WHENEVER NEW POINTS ARE RECORDED</div>
+    </div>
+  </section>
+
+  <section class="stats-banner">
+    <div class="stat-card"><span class="stat-no">01</span><span class="stat-title">Active Members</span><div class="stat-val" id="statMembers">00</div></div>
+    <div class="stat-card"><span class="stat-no">02</span><span class="stat-title">Points in Orbit</span><div class="stat-val" id="statTotalPoints">0</div></div>
+    <div class="stat-card"><span class="stat-no">03</span><span class="stat-title">Club Average</span><div class="stat-val" id="statAvgPoints">0</div></div>
+    <div class="quote-card">Observe closely. Question freely. Share generously.</div>
+  </section>
+
+  <section class="leaderboard-section" id="leaderboard">
+    
+    <div id="adminPanel" class="admin-panel hidden">
+      <h3 id="formTitle">Add / Edit Member</h3>
+      <div class="form-row">
+        <input type="hidden" id="editIndex" value="-1">
+        <input type="text" id="memberName" placeholder="Full Name">
+        <input type="text" id="registerNo" placeholder="Register No.">
+        <input type="number" id="memberPoints" placeholder="Points" value="0">
+        <button onclick="saveMember()" style="padding: 8px 16px; background: var(--dark-green); color: white; border: none; cursor: pointer;" id="saveBtn">Save Member</button>
+        <button onclick="resetForm()" style="padding: 8px 16px; background: #666; color: white; border: none; cursor: pointer;">Cancel</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title-group">
+        <div class="live-tag"><span>⊙</span> LIVE STANDINGS</div>
+        <h2 class="section-heading">The curious rise.</h2>
+      </div>
+      <input type="text" class="search-input" id="searchInput" onkeyup="filterTable()" placeholder="🔍 Find a member">
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Student</th>
+            <th>Register No.</th>
+            <th>Points</th>
+            <th id="adminColHeader" class="hidden">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="point-system-section" id="points-system">
+    <div class="ps-tag">THE POINT SYSTEM</div>
+    <h2 class="ps-heading">Progress is measured beyond the textbook.</h2>
+    <div class="ps-grid">
+      <div class="ps-card"><div class="ps-title">Show up curious</div><div class="ps-desc">Attend a club session, seminar, or hands-on demonstration.</div></div>
+      <div class="ps-card"><div class="ps-title">Build and test</div><div class="ps-desc">Contribute to an experiment, prototype, or observation run.</div></div>
+      <div class="ps-card"><div class="ps-title">Share the signal</div><div class="ps-desc">Present a concept, lead a discussion, or mentor another member.</div></div>
+    </div>
+    <div class="large-quote-banner">
+      “What we know is a drop. What we don't know is an ocean.”
+      <div class="quote-author">— Isaac Newton</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>⚛ PSA — PHYSICS STUDENTS ASSOCIATION</div>
+    <div>A PUBLIC RECORD OF SHARED MOMENTUM.</div>
+    <div><a href="#" style="color: white; text-decoration: none;">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <script>
+    const ADMIN_PASSWORD = "quantumphysics";
+    let isAdmin = false;
+    let membersList = JSON.parse(localStorage.getItem('psa_members')) || [];
+
+    function renderTable() {
+      membersList.sort((a, b) => b.points - a.points);
+
+      const tbody = document.getElementById('leaderboardBody');
+      tbody.innerHTML = '';
+
+      if (membersList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${isAdmin ? 5 : 4}" style="text-align: center; padding: 3rem;">
+              <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚗</div>
+              <strong style="font-family: var(--font-serif); font-size: 1.2rem;">The first experiment starts here</strong><br>
+              <span style="color: #666; font-size: 0.85rem;">An administrator can add the first club member and begin the standings.</span>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      membersList.forEach((m, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>#${String(idx + 1).padStart(2, '0')}</strong></td>
+          <td><strong>${m.name}</strong></td>
+          <td><code>${m.regNo}</code></td>
+          <td><strong>${m.points}</strong> pts</td>
+          ${isAdmin ? `
+            <td>
+              <button onclick="adjustPoints(${idx}, 5)" class="btn-action">+5</button>
+              <button onclick="adjustPoints(${idx}, 10)" class="btn-action">+10</button>
+              <button onclick="editMember(${idx})" class="btn-action">Edit</button>
+              <button onclick="deleteMember(${idx})" class="btn-action btn-danger">Remove</button>
+            </td>
+          ` : ''}
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const totalMembers = membersList.length;
+      const totalPoints = membersList.reduce((acc, curr) => acc + (curr.points || 0), 0);
+      const topScore = membersList.length > 0 ? Math.max(...membersList.map(m => m.points || 0)) : 0;
+      const avgPoints = totalMembers > 0 ? Math.round(totalPoints / totalMembers) : 0;
+
+      document.getElementById('statMembers').innerText = String(totalMembers).padStart(2, '0');
+      document.getElementById('statTotalPoints').innerText = totalPoints;
+      document.getElementById('statAvgPoints').innerText = avgPoints;
+      document.getElementById('topScoreDisplay').innerText = topScore;
+    }
+
+    function toggleAdmin() {
+      if (!isAdmin) {
+        const pwd = prompt("Enter Admin Password:");
+        if (pwd === ADMIN_PASSWORD) {
+          isAdmin = true;
+          document.getElementById('adminPanel').classList.remove('hidden');
+          document.getElementById('adminColHeader').classList.remove('hidden');
+          document.getElementById('adminBtn').innerText = "Logout Admin";
+        } else if (pwd !== null) {
+          alert("Incorrect Password!");
+        }
+      } else {
+        isAdmin = false;
+        document.getElementById('adminPanel').classList.add('hidden');
+        document.getElementById('adminColHeader').classList.add('hidden');
+        document.getElementById('adminBtn').innerText = "Admin Login";
+        resetForm();
+      }
+      renderTable();
+    }
+
+    function saveMember() {
+      const name = document.getElementById('memberName').value.trim();
+      const regNo = document.getElementById('registerNo').value.trim();
+      const points = parseInt(document.getElementById('memberPoints').value) || 0;
+      const editIdx = parseInt(document.getElementById('editIndex').value);
+
+      if (!name || !regNo) {
+        alert("Please enter both Name and Register Number.");
+        return;
+      }
+
+      if (editIdx >= 0) {
+        membersList[editIdx] = { name, regNo, points };
+      } else {
+        membersList.push({ name, regNo, points });
+      }
+
+      localStorage.setItem('psa_members', JSON.stringify(membersList));
+      resetForm();
+      renderTable();
+    }
+
+    function editMember(idx) {
+      const m = membersList[idx];
+      document.getElementById('memberName').value = m.name;
+      document.getElementById('registerNo').value = m.regNo;
+      document.getElementById('memberPoints').value = m.points;
+      document.getElementById('editIndex').value = idx;
+      document.getElementById('formTitle').innerText = "Edit Member Profile";
+      document.getElementById('saveBtn').innerText = "Update Member";
+    }
+
+    function adjustPoints(idx, amount) {
+      membersList[idx].points += amount;
+      localStorage.setItem('psa_members', JSON.stringify(membersList));
+      renderTable();
+    }
+
+    function deleteMember(idx) {
+      if (confirm(`Remove ${membersList[idx].name}?`)) {
+        membersList.splice(idx, 1);
+        localStorage.setItem('psa_members', JSON.stringify(membersList));
+        renderTable();
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('memberName').value = '';
+      document.getElementById('registerNo').value = '';
+      document.getElementById('memberPoints').value = '0';
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('formTitle').innerText = "Add / Edit Member";
+      document.getElementById('saveBtn').innerText = "Save Member";
+    }
+
+    function filterTable() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#leaderboardBody tr');
+      rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
